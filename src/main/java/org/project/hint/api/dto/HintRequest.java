@@ -1,36 +1,23 @@
 package org.project.hint.api.dto;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import lombok.Data;
+import org.project.hint.model.SessionState;
 
-import java.util.List;
-
+// Запрос к POST /api/v1/hint (§4).
+// В основном режиме (hint.state_source=server) содержит только sessionId и currentLocationId;
+// состояние игрока сервис получает у сервера игры через SessionStateClient (§14.2).
+// В режиме разработки (hint.state_source=request) дополнительно присылается поле state с полным состоянием.
 @Data
 public class HintRequest {
 
     @NotBlank
-    private String gameId;
+    private String sessionId;        // game_sessions.id (UUID)
 
-    @Min(1)
-    private int turn;
+    private String currentLocationId; // building_types.title текущего открытого здания или null (главный экран)
 
-    @Min(1)
-    private int totalTurns;
-
+    // Только для hint.state_source=request (разработка без сервера игры). В production не используется.
     @Valid
-    private PlayerState stats;
-
-    private List<String> inventory;
-
-    // TODO: job, housing, currentEvent — расширить по правилам игры
-
-    @Min(0)
-    private int timeLeftThisTurn;
-
-    @Valid
-    @NotEmpty
-    private List<GameAction> availableActions;
+    private SessionState state;
 }

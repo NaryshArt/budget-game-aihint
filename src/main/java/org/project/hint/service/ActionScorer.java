@@ -1,8 +1,10 @@
 package org.project.hint.service;
 
 import lombok.RequiredArgsConstructor;
-import org.project.hint.api.dto.GameAction;
-import org.project.hint.api.dto.HintRequest;
+import org.project.hint.model.Catalog;
+import org.project.hint.model.GameAction;
+import org.project.hint.model.ScoredAction;
+import org.project.hint.model.SessionState;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -13,16 +15,19 @@ public class ActionScorer {
 
     private final SettingsService settingsService;
 
-    // Проставляет score каждому ходу и возвращает тот же список
-    public List<GameAction> score(HintRequest request) {
-        // TODO: реализовать формулы оценки после получения правил игры
-        // TODO: учитывать срочность (rentDueInTurns), число оставшихся ходов, показатели игрока
-        // TODO: параметры (веса, пороги) брать из settingsService
+    // Оценивает каждый ход из state.availableActions и возвращает список с оценками.
+    // Catalog нужен для оценки вложений: курс → следующий грейд → разница зарплат (§14.6).
+    // Если каталог пустой — оценка вложений не выполняется, остальные критерии работают.
+    // Арифметику считает код, не модель: модель получает готовые числа (§2).
+    // Параметры (веса, пороги) берутся из settingsService (§5).
+    // TODO: реализовать формулы после получения ответов от сервера (§9 вопросы 2, 3, 4)
+    public List<ScoredAction> score(SessionState state, Catalog catalog) {
+        // TODO: учитывать stats, job, горизонт партии (clock [TBD]), effects, scoring [TBD]
         throw new UnsupportedOperationException("TODO");
     }
 
-    // Возвращает ход с максимальным score (запасной вариант при сбое LLM)
-    public GameAction bestByScore(List<GameAction> scoredActions) {
+    // Возвращает ход с максимальным score — запасной вариант при сбое LLM (§2, §3 шаг 7)
+    public ScoredAction bestByScore(List<ScoredAction> scoredActions) {
         // TODO
         throw new UnsupportedOperationException("TODO");
     }

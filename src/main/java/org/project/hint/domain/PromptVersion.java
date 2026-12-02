@@ -14,6 +14,10 @@ public class PromptVersion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Короткая метка до 20 символов (§5): совпадает с форматом ai_analyses.prompt_version на сервере
+    @Column(length = 20)
+    private String label;
+
     @Column(nullable = false, columnDefinition = "text")
     private String text;
 

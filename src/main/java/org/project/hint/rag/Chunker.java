@@ -7,8 +7,9 @@ import java.util.List;
 @Component
 public class Chunker {
 
-    // Разбиение документа на фрагменты: ориентир 200–500 слов или по смысловым границам
-    public List<String> split(String text) {
+    // Разбиение документа на фрагменты по смысловым границам (заголовки, пустые строки, пункты списка):
+    // одна мысль = один фрагмент, 300–800 символов, без overlap; в начало фрагмента подставляется заголовок документа
+    public List<String> split(String title, String text) {
         // TODO
         throw new UnsupportedOperationException("TODO");
     }

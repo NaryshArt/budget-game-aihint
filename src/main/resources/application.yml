@@ -19,8 +19,25 @@ llm:
   timeout-seconds: 5
 
 hint:
+  state-source: request  # server | request; server — получать состояние у сервера игры (§14.2)
   limit-per-game: 10
   llm-enabled: true
+
+game-server:
+  base-url: ${GAME_SERVER_URL:http://localhost:8080}
+  secret: ${GAME_SERVER_SECRET:}  # межсервисный секрет только из переменной окружения (§12)
+  timeout-seconds: 1
+
+rag:
+  enabled: true
+  vectors-enabled: false
+  top-k: 4
+  max-chars-per-chunk: 800
+  max-total-chars: 3000
+  min-similarity: 0.3     # только для векторов; зависит от модели
+  embedding-model: ""
+  embedding-dim: 1024
+  override-top-n: 3
 
 springdoc:
   swagger-ui:

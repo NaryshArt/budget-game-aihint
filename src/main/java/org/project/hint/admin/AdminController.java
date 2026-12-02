@@ -47,7 +47,7 @@ public class AdminController {
 
     @PostMapping("/test-hint")
     public ResponseEntity<?> testHint(@RequestBody Map<String, Object> body) {
-        return null; // TODO: черновик промпта + тестовое состояние → ответ модели без активации
+        return null; // TODO: черновик промпта + тестовое состояние → переданные фрагменты знаний и ответ модели без активации
     }
 
     @GetMapping("/audit")
